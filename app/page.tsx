@@ -313,9 +313,9 @@ export default function Home() {
     setResult(null);
 
     try {
-      // Re-check rate limit first
+      // Re-check rate limit and increment on actual scan
       if (!isPremium) {
-        const rl = await fetch("/api/ratelimit").then((r) => r.json());
+        const rl = await fetch("/api/ratelimit?increment=1").then((r) => r.json());
         setRateLimit(rl);
         if (!rl.allowed) {
           setShowPremium(true);

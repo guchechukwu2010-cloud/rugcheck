@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --safe: #00ff87;
+  --caution: #ffb800;
+  --danger: #ff3366;
+  --bg: #090b0f;
+  --surface: #0f1318;
+  --border: #1e2530;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: #e2e8f0;
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scanline overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Grid background */
+.grid-bg {
+  background-image: 
+    linear-gradient(rgba(30, 37, 48, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 37, 48, 0.5) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Glow effects */
+.glow-safe { box-shadow: 0 0 30px rgba(0, 255, 135, 0.15); }
+.glow-caution { box-shadow: 0 0 30px rgba(255, 184, 0, 0.15); }
+.glow-danger { box-shadow: 0 0 30px rgba(255, 51, 102, 0.15); }
+
+.text-glow-safe { text-shadow: 0 0 20px rgba(0, 255, 135, 0.6); }
+.text-glow-caution { text-shadow: 0 0 20px rgba(255, 184, 0, 0.6); }
+.text-glow-danger { text-shadow: 0 0 20px rgba(255, 51, 102, 0.6); }
+
+/* Score circle */
+.score-ring {
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+/* Input focus glow */
+.input-glow:focus {
+  outline: none;
+  box-shadow: 0 0 0 1px rgba(0, 255, 135, 0.4), 0 0 20px rgba(0, 255, 135, 0.1);
+}
+
+/* Card hover */
+.risk-card {
+  transition: all 0.2s ease;
+}
+.risk-card:hover {
+  transform: translateY(-1px);
+}
+
+/* Loading shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #0f1318 25%, #1e2530 50%, #0f1318 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Scan line animation */
+@keyframes scanline {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 135, 0.6), transparent);
+  animation: scanline 2s ease-in-out infinite;
+}
+
+/* Terminal cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+}
+
+/* Fade in up */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in {
+  animation: fadeInUp 0.4s ease forwards;
+}
+.animate-in-delay-1 { animation-delay: 0.1s; opacity: 0; animation-fill-mode: forwards; }
+.animate-in-delay-2 { animation-delay: 0.2s; opacity: 0; animation-fill-mode: forwards; }
+.animate-in-delay-3 { animation-delay: 0.3s; opacity: 0; animation-fill-mode: forwards; }
+.animate-in-delay-4 { animation-delay: 0.4s; opacity: 0; animation-fill-mode: forwards; }
